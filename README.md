@@ -23,3 +23,13 @@ brew tap marcelrgberger/tap
 brew update
 brew upgrade
 ```
+
+## [Tokenini](https://github.com/marcelrgberger/tokenini)
+
+```bash
+brew install --cask marcelrgberger/tap/tokenini
+brew upgrade --cask tokenini
+brew uninstall --zap --cask tokenini
+```
+
+Turn off the optional Claude status line in Tokenini before uninstalling.
