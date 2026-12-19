@@ -1,35 +1,67 @@
 # Homebrew Tap
 
-Custom Homebrew tap for macOS apps by Marcel R. G. Berger.
+Install macOS apps and command-line tools from [Marcel R. G. Berger](https://github.com/marcelrgberger) with [Homebrew](https://brew.sh/).
 
-## Usage
+## 1. Add the tap
 
-```bash
+Open Terminal and run this once on each Mac.
+
+```sh
 brew tap marcelrgberger/tap
 ```
 
-## Available
+## 2. Choose a package
 
-> **Cask** = pre-built macOS app installed to `/Applications`. **Formula** = CLI tool built from source.
+Click a package name for its documentation or select **Install** to jump to its commands.
 
-| App | Type | Install | Description |
-|-----|------|---------|-------------|
-| [AutoBrew](https://github.com/marcelrgberger/auto-brew) | Cask | `brew install --cask autobrew` | Automatically keeps Homebrew packages up to date |
-| [AskaPro](https://github.com/marcelrgberger/askapro-cli) | Formula | `brew install askapro-cli` | AI-powered document analysis with 85+ expert consultation roles |
+| Package | What it does | Package file | Install |
+| --- | --- | --- | --- |
+| [AutoBrew](https://github.com/marcelrgberger/auto-brew) | Schedule Homebrew updates, browse apps and back up app data. | [Cask](Casks/autobrew.rb) | [Install AutoBrew](#autobrew) |
+| [Tokenini](https://github.com/marcelrgberger/tokenini) | Track AI subscription usage and quota resets in the menu bar. | [Cask](Casks/tokenini.rb) | [Install Tokenini](#tokenini) |
+| [Ask a Pro](https://github.com/marcelrgberger/askapro-cli) | Analyze documents in Terminal with over 85 specialist roles. | [Formula](Formula/askapro-cli.rb) | [Install Ask a Pro](#ask-a-pro) |
 
-## Updating
+Review the linked package file before running its commands. Each [trust command](https://docs.brew.sh/Tap-Trust) applies only to the selected package.
 
-```bash
-brew update
-brew upgrade
+### AutoBrew
+
+Requires macOS Sonoma 14 or later. Includes the `autobrew` command.
+
+```sh
+brew trust --cask marcelrgberger/tap/autobrew
+brew install --cask marcelrgberger/tap/autobrew
+open /Applications/AutoBrew.app
 ```
 
-## [Tokenini](https://github.com/marcelrgberger/tokenini)
+**Upgrade** with `brew upgrade --cask autobrew`. **Remove** with `brew uninstall --cask autobrew`.
 
-```bash
+### Tokenini
+
+Requires macOS Sonoma 14 or later. Open the menu bar icon to connect Codex, Claude, Grok, GitHub Copilot and Gemini.
+
+```sh
+brew trust --cask marcelrgberger/tap/tokenini
 brew install --cask marcelrgberger/tap/tokenini
-brew upgrade --cask tokenini
-brew uninstall --zap --cask tokenini
+open /Applications/Tokenini.app
 ```
 
-Turn off the optional Claude status line in Tokenini before uninstalling.
+**Upgrade** with `brew upgrade --cask tokenini`. **Remove** with `brew uninstall --cask tokenini`.
+
+Turn off the optional Claude status line and Launch at Login before removing Tokenini. To also remove its preferences, cache and local usage history, use `brew uninstall --zap --cask tokenini`.
+
+### Ask a Pro
+
+Homebrew installs Node.js 22 as a dependency. Document analysis requires an OpenAI API key and [separate API billing](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform).
+
+```sh
+brew trust --formula marcelrgberger/tap/askapro-cli
+brew install --formula marcelrgberger/tap/askapro-cli
+askapro --help
+```
+
+**Upgrade** with `brew upgrade askapro-cli`. **Remove** with `brew uninstall askapro-cli`.
+
+## Keep the tap up to date
+
+Run `brew update` before upgrading individual packages. Quit menu bar apps before upgrading or removing them.
+
+[MIT license](LICENSE) · [Sponsor on GitHub](https://github.com/sponsors/marcelrgberger)
